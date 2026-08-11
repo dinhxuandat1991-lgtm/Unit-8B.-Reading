@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>8B: How Easy Is It to Get Fit?</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; padding: 20px; background-color: #fdfbf7; color: #333; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1, h2 { color: #2c3e50; border-left: 5px solid #27ae60; padding-left: 10px; }
+        .word { cursor: help; color: #2980b9; border-bottom: 1px dashed #2980b9; font-weight: bold; }
+        #word-popup { position: absolute; background: #2c3e50; color: white; padding: 15px; border-radius: 8px; display: none; z-index: 1000; width: 250px; font-size: 0.9em; }
+        .exercise-box { margin-top: 20px; padding: 20px; background: #f9f9f9; border-radius: 8px; border: 1px solid #ddd; }
+        input[type="text"] { padding: 8px; width: 300px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 8px 15px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #219150; }
+        .feedback { margin-top: 10px; padding: 10px; border-radius: 4px; display: none; }
+        .correct { background: #d4edda; color: #155724; }
+        .incorrect { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>8B: HOW EASY IS IT TO GET FIT?</h1>
+    
+    <h2>1. READING</h2>
+    <h3>b) Read the article and answer the questions.</h3>
+    <p><strong>ONLY 5 MINUTES OF EXERCISE A DAY... AND YOU CAN GET FIT!</strong></p>
+    <p>HOW EASY IS IT TO <span class="word" data-word="fit">GET FIT</span>? Do you think it's <span class="word" data-word="difficult">difficult</span> to do enough <span class="word" data-word="exercise">exercise</span>? Is having enough time to exercise a <span class="word" data-word="problem">problem</span>? Think you know the answers to these questions? Well, think again because a new type of exercise is here and it could change your life.</p>
+    <p>WHAT IS IT? This new, <span class="word" data-word="popular">popular</span> form of exercise is called HIIT and it means you don't have to spend hours in the gym. A few minutes a day doing <span class="word" data-word="intense">intense</span> exercise is all you need. You can choose to do floor exercises, run or cycle.</p>
+    
+    <h3>WHAT DO YOU HAVE TO DO?</h3>
+    <p>Let's take the example of running – you begin with a short <span class="word" data-word="warm-up">warm-up</span>, then you have to run as fast as you can for 20 to 30 seconds and then rest. You repeat the <span class="word" data-word="routine">routine</span> <span class="word" data-word="twice">twice</span> and that's all you have to do!</p>
+    
+    <h3>SO HOW DOES HIIT WORK?</h3>
+    <p>No one is sure of the answer to this question. However, some sports <span class="word" data-word="scientists">scientists</span> in Canada, Norway and the UK think that when we exercise <span class="word" data-word="intensely">intensely</span>, we use more muscles than we do with normal exercise. This helps us get fit, which could also help <span class="word" data-word="prevent">prevent</span> problems like <span class="word" data-word="diabetes">diabetes</span> and <span class="word" data-word="heart disease">heart disease</span>.</p>
+
+    <h2>c) What do you think the new type of exercise is?</h2>
+    <div class="exercise-box">
+        <input type="text" id="answerInput" placeholder="Type your answer here...">
+        <button onclick="checkAnswer()">Check Answer</button>
+        <div id="feedback" class="feedback"></div>
+    </div>
+
+    <h2>Quiz: Test Your Comprehension</h2>
+    <div id="quiz-container"></div>
+
+    <div id="word-popup"></div>
+</div>
+
+<script>
+    const dictionary = {
+        "fit": {"p": "/fɪt/", "pos": "adj", "vn": "khỏe mạnh, cân đối"},
+        "difficult": {"p": "/ˈdɪfɪkəlt/", "pos": "adj", "vn": "khó khăn"},
+        "exercise": {"p": "/ˈeksəsaɪz/", "pos": "n/v", "vn": "bài tập / tập thể dục"},
+        "problem": {"p": "/ˈprɒbləm/", "pos": "n", "vn": "vấn đề"},
+        "popular": {"p": "/ˈpɒpjələ(r)/", "pos": "adj", "vn": "phổ biến"},
+        "intense": {"p": "/ɪnˈtens/", "pos": "adj", "vn": "cường độ cao, dữ dội"},
+        "warm-up": {"p": "/ˈwɔːm ʌp/", "pos": "n", "vn": "khởi động"},
+        "routine": {"p": "/ruːˈtiːn/", "pos": "n", "vn": "thói quen, lịch trình"},
+        "twice": {"p": "/twaɪs/", "pos": "adv", "vn": "hai lần"},
+        "scientists": {"p": "/ˈsaɪəntɪsts/", "pos": "n", "vn": "các nhà khoa học"},
+        "intensely": {"p": "/ɪnˈtensli/", "pos": "adv", "vn": "một cách dữ dội"},
+        "prevent": {"p": "/prɪˈvent/", "pos": "v", "vn": "ngăn ngừa"},
+        "diabetes": {"p": "/ˌdaɪəˈbiːtiːz/", "pos": "n", "vn": "bệnh tiểu đường"},
+        "heart disease": {"p": "/hɑːrt dɪˈziːz/", "pos": "n.phr", "vn": "bệnh tim"}
+    };
+
+    document.querySelectorAll('.word').forEach(el => {
+        el.addEventListener('mouseover', (e) => {
+            const word = e.target.getAttribute('data-word');
+            const data = dictionary[word];
+            const popup = document.getElementById('word-popup');
+            popup.innerHTML = `<strong>${word.toUpperCase()}</strong><br>Pronunciation: ${data.p}<br>Part of Speech: ${data.pos}<br>Meaning: ${data.vn}`;
+            popup.style.display = 'block';
+            popup.style.left = (e.pageX + 10) + 'px';
+            popup.style.top = (e.pageY + 10) + 'px';
+        });
+        el.addEventListener('mouseout', () => { document.getElementById('word-popup').style.display = 'none'; });
+    });
+
+    function checkAnswer() {
+        const input = document.getElementById('answerInput').value.trim().toLowerCase();
+        const feedback = document.getElementById('feedback');
+        
+        feedback.style.display = 'block';
+        if (input.includes("high intensity interval training") || input.includes("hiit")) {
+            feedback.innerHTML = "Correct! The new type of exercise is High Intensity Interval Training (HIIT).";
+            feedback.className = "feedback correct";
+        } else {
+            feedback.innerHTML = "Not quite. The correct answer is High Intensity Interval Training (HIIT). Explanation: The article identifies this popular form of exercise as HIIT, which involves short bursts of intense exercise followed by rest.";
+            feedback.className = "feedback incorrect";
+        }
+    }
+
+    const quizQuestions = [
+        {
+            q: "What does HIIT stand for?",
+            a: ["High Intensity Interval Training", "Highly Intense Internal Technique", "Hard Interval Intense Training"],
+            correct: 0,
+            exp: "HIIT stands for High Intensity Interval Training."
+        },
+        {
+            q: "According to the article, why is HIIT beneficial?",
+            a: ["It allows you to exercise for hours in the gym", "It helps prevent diseases and is efficient for getting fit", "It requires no exercise at all"],
+            correct: 1,
+            exp: "The article notes that HIIT helps get you fit efficiently and may prevent diseases like diabetes and heart disease."
+        },
+        {
+            q: "What do sports scientists think about intense exercise?",
+            a: ["It is harmful to your muscles", "It is less effective than normal exercise", "It uses more muscles than normal exercise"],
+            correct: 2,
+            exp: "Scientists think that when we exercise intensely, we use more muscles than we do with normal exercise."
+        }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+
+    quizQuestions.forEach((q, idx) => {
+        const div = document.createElement('div');
+        div.className = 'exercise-box';
+        div.innerHTML = `<p><strong>${idx + 1}. ${q.q}</strong></p>`;
+        
+        q.a.forEach((opt, optIdx) => {
+            const btn = document.createElement('button');
+            btn.innerText = opt;
+            btn.style.display = 'block';
+            btn.style.margin = '5px 0';
+            btn.onclick = () => checkQuizAnswer(idx, optIdx, btn);
+            div.appendChild(btn);
+        });
+
+        const feedbackDiv = document.createElement('div');
+        feedbackDiv.id = `quiz-feedback-${idx}`;
+        feedbackDiv.className = 'feedback';
+        div.appendChild(feedbackDiv);
+        quizContainer.appendChild(div);
+    });
+
+    function checkQuizAnswer(qIdx, optIdx, btn) {
+        const fb = document.getElementById(`quiz-feedback-${qIdx}`);
+        const q = quizQuestions[qIdx];
+        fb.style.display = 'block';
+        
+        if (optIdx === q.correct) {
+            fb.innerHTML = "Correct! " + q.exp;
+            fb.className = "feedback correct";
+        } else {
+            fb.innerHTML = "Incorrect. Correct answer: " + q.a[q.correct] + ". Explanation: " + q.exp;
+            fb.className = "feedback incorrect";
+        }
+    }
+</script>
+</body>
+</html>
+how_easy_is_it_to_get_fit_final_v2.html
+Đang hiển thị how_easy_is_it_to_get_fit_final_v2.html.
